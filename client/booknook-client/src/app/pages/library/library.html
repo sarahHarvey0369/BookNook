@@ -1,0 +1,82 @@
+<div class="library-page">
+
+    @let library = libraryState();
+    @let statistics = statisticsState();
+
+    <div class="page-header">
+        <div>
+            <h1>My Library</h1>
+            <p class="page-description">Keep track of your books and reading progress.</p>
+        </div>
+        <button class="add-book-button">+ Add Book</button>
+    </div>
+
+    <section class="reading-summary">
+        @for (card of summaryCards; track card.key) {
+            <div class="summary-card">
+                <span class="summary-label">{{ card.label }}</span>
+                <span class="summary-value">
+                    {{ statistics.status === 'success' ? statistics.statistics[card.key] : '—' }}
+                </span>
+            </div>
+        }
+    </section>
+
+    <section class="book-collection">
+        <div class="collection-header">
+            <div>
+                <h2>My Books</h2>
+                <p class="collection-description">Your personal book collection.</p>
+            </div>
+        </div>
+
+        @switch (library.status) {
+            @case ('loading') {
+                <div class="empty-library">
+                    <p>Loading your library...</p>
+                </div>
+            }
+
+            @case ('error') {
+                <div class="empty-library">
+                    <h3>Something went wrong</h3>
+                    <p>{{ library.message }}</p>
+                </div>
+            }
+
+            @case ('success') {
+                @if (library.books.length === 0) {
+                    <div class="empty-library">
+                        <div class="empty-library-icon">
+                            <span>📚</span>
+                        </div>
+
+                        <h3>Your library is looking a little empty</h3>
+                        <p>Discover your next favorite book and add it to your collection.</p>
+
+                        <button class="add-book-button">+ Discover Books</button>
+                    </div>
+                } @else {
+                    <div class="book-grid">
+                        @for (book of library.books; track book.id) {
+                            <article class="book-card">
+                                @if (book.coverImageUrl) {
+                                    <img class="book-cover" [src]="book.coverImageUrl" [alt]="'Cover of ' + book.title" />
+                                } @else {
+                                    <div class="book-cover-placeholder">
+                                        <span>📖</span>
+                                    </div>
+                                }
+
+                                <div class="book-info">
+                                    <h3>{{ book.title }}</h3>
+                                    <p>{{ book.authors.join(', ') }}</p>
+                                </div>
+                            </article>
+                        }
+                    </div>
+                }
+            }
+        }
+    </section>
+</div>
