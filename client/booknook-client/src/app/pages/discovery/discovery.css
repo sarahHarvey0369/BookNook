@@ -1,0 +1,147 @@
+.discovery-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.discovery-page h2 {
+    margin: 0;
+}
+
+.discovery-page > p {
+    margin: 0;
+    color: var(--color-text-secondary);
+}
+
+/* Search */
+
+.search-bar {
+    display: flex;
+    gap: 0.75rem;
+    max-width: 700px;
+}
+
+.search-bar input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.75rem 1rem;
+    color: var(--color-text-primary);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-md);
+    font-size: 1rem;
+}
+
+.search-bar input:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.search-bar button {
+    padding: 0.75rem 1.5rem;
+    color: var(--color-background);
+    background-color: var(--color-primary);
+    border: none;
+    border-radius: var(--border-radius-md);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.search-bar button:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+}
+
+.search-bar button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Search feedback */
+
+.search-message {
+    color: var(--color-text-secondary);
+    margin: 1rem 0;
+}
+
+.search-error {
+    color: var(--color-danger);
+}
+
+/* Book results */
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+.book-card {
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-md);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.book-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-primary);
+}
+
+.book-cover {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: contain;
+    background-color: var(--color-surface-raised);
+}
+
+.book-cover-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 240px;
+    background-color: var(--color-surface-raised);
+    font-size: 3rem;
+}
+
+.book-info {
+    padding: 1rem;
+}
+
+.book-info h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.book-info p {
+    margin: 0 0 0.4rem;
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+}
+
+/* Responsive layout */
+
+@media (max-width: 480px) {
+    .search-bar {
+        flex-direction: column;
+    }
+
+    .search-bar button {
+        width: 100%;
+    }
+
+    .book-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .book-cover,
+    .book-cover-placeholder {
+        height: 200px;
+    }
+}

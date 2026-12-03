@@ -1,1 +1,60 @@
-<p>discovery works!</p>
+<section class="discovery-page">
+
+    @let state = searchState();
+    
+    <h2>Discover Books</h2>
+    <p>Search for books to add to your personal library.</p>
+
+    <div class="search-bar">
+        <input type="search" aria-label="Search books" placeholder="Search by title, author, or ISBN..." [value]="searchQuery()"
+            (input)="searchQuery.set($any($event.target).value)" (keydown.enter)="onSearch()" />
+
+        <button type="button" (click)="onSearch()" [disabled]="!searchQuery().trim() || state?.status === 'loading'">
+            {{ state?.status === 'loading' ? 'Searching...' : 'Search' }}
+        </button>
+    </div>
+
+    @if (state !== null) {
+        @switch (state.status) {
+            @case ('loading') {
+                <p class="search-message">Searching for books...</p>
+            }
+            @case ('error') {
+                <p class="search-error">{{ state.message }}</p>
+            }
+            @case ('success') {
+                @if (state.books.length === 0) {
+                    <p class="search-message">No books found. Try a different search.</p>
+                } @else {
+                    <p>Found {{ state.books.length }} books.</p>
+
+                    <div class="book-grid">
+                        @for (book of state.books; track book.externalId) {
+                            <article class="book-card">
+                                @if (book.coverImageUrl) {
+                                    <img class="book-cover" [src]="book.coverImageUrl" [alt]="'Cover of ' + book.title" />
+                                } @else {
+                                    <div class="book-cover-placeholder">
+                                        <span>📖</span>
+                                    </div>
+                                }
+
+                                <div class="book-info">
+                                    <h3>{{ book.title }}</h3>
+
+                                    @if (book.authors.length > 0) {
+                                        <p>{{ book.authors.join(', ') }}</p>
+                                    }
+
+                                    @if (book.publishedYear) {
+                                        <p>{{ book.publishedYear }}</p>
+                                    }
+                                </div>
+                            </article>
+                        }
+                    </div>
+                }
+            }
+        }
+    }
+</section>
