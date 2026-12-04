@@ -24,3 +24,16 @@ export interface LibraryBook {
   addedAt: string;
   updatedAt: string | null;
 }
+
+export interface AddBookRequest {
+    externalBookId: string;
+    catalogSource: string;
+    title: string;
+    authors: string[];
+    description: string | null;
+    isbn: string | null;
+    coverImageUrl: string | null;
+    publisher: string | null;
+    publishedYear: number | null;
+    pageCount: number | null;
+}

@@ -145,3 +145,37 @@
         height: 200px;
     }
 }
+
+.add-book-button {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 0.65rem 1rem;
+    color: var(--color-background);
+    background-color: var(--color-primary);
+    border: none;
+    border-radius: var(--border-radius-md);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.add-book-button:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+}
+
+.add-book-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.book-info .book-added-message {
+    margin-top: 1rem;
+    padding: 0.65rem 1rem;
+    color: var(--color-success);
+    background-color: var(--color-surface-raised);
+    border-radius: var(--border-radius-md);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+}

@@ -1,0 +1,92 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "IdentityService",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "-lc",
+                "set -a; source .env; set +a; dotnet run"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/services/IdentityService"
+            },
+            "presentation": {
+                "panel": "dedicated",
+                "reveal": "always",
+                "focus": false,
+                "clear": false
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "CatalogService",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "-lc",
+                "set -a; source .env; set +a; dotnet run"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/services/CatalogService"
+            },
+            "presentation": {
+                "panel": "dedicated",
+                "reveal": "always",
+                "focus": false,
+                "clear": false
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "LibraryService",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "-lc",
+                "set -a; source .env; set +a; dotnet run"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/services/LibraryService"
+            },
+            "presentation": {
+                "panel": "dedicated",
+                "reveal": "always",
+                "focus": false,
+                "clear": false
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "ReadingStatisticsService",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "-lc",
+                "set -a; source .env; set +a; dotnet run"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/services/ReadingStatisticsService"
+            },
+            "presentation": {
+                "panel": "dedicated",
+                "reveal": "always",
+                "focus": false,
+                "clear": false
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Start Backend Services",
+            "dependsOn": [
+                "IdentityService",
+                "CatalogService",
+                "LibraryService",
+                "ReadingStatisticsService"
+            ],
+            "dependsOrder": "parallel",
+            "problemMatcher": []
+        }
+    ]
+}

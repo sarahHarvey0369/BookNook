@@ -49,6 +49,21 @@
                                     @if (book.publishedYear) {
                                         <p>{{ book.publishedYear }}</p>
                                     }
+
+                                    @let bookState = bookActionStates()[getBookKey(book)];
+
+                                    @if (isBookInLibrary(book)) {
+                                        <p class="book-added-message">In library</p>
+                                    } @else if (libraryState().status === 'success') {
+                                        <button
+                                            type="button"
+                                            class="add-book-button" 
+                                            [disabled]="blockedStates.includes(bookState)"
+                                            (click)="onAddToLibrary(book)"
+                                        >
+                                            {{ bookActionLabels[bookState] ?? 'Add to Library' }}
+                                        </button>
+                                    }
                                 </div>
                             </article>
                         }

@@ -1,4 +1,4 @@
-type ApiSuccess<K extends string, T> = {
+export type ApiSuccess<K extends string, T> = {
     status: 'success';
 } & {
     [P in K]: T;
