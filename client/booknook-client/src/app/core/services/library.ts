@@ -45,4 +45,10 @@ export class Library {
             tap(() => this.refreshRequests.next())
         );
     }
+
+    removeBook(bookId: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${bookId}`).pipe(
+        tap(() => this.refreshRequests.next())
+    );
+}
 }

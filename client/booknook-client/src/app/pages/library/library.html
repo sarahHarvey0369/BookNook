@@ -8,7 +8,7 @@
             <h1>My Library</h1>
             <p class="page-description">Keep track of your books and reading progress.</p>
         </div>
-        <button class="add-book-button">+ Add Book</button>
+        <button class="add-book-button" routerLink="/discovery">+ Add Book</button>
     </div>
 
     <section class="reading-summary">
@@ -29,6 +29,10 @@
                 <p class="collection-description">Your personal book collection.</p>
             </div>
         </div>
+
+        @if (removeBookError()) {
+            <p class="remove-book-error">{{ removeBookError() }}</p>
+        }
 
         @switch (library.status) {
             @case ('loading') {
@@ -69,6 +73,17 @@
                                 <div class="book-info">
                                     <h3>{{ book.title }}</h3>
                                     <p>{{ book.authors.join(', ') }}</p>
+                                    
+                                    <div class="book-actions">
+                                        <button
+                                            type="button"
+                                            class="remove-book-button"
+                                            [disabled]="removingBookId() === book.id"
+                                            (click)="onRemoveBook(book)"
+                                        >
+                                            {{ removingBookId() === book.id ? 'Removing...' : 'Remove' }}
+                                        </button>
+                                    </div>
                                 </div>
                             </article>
                         }

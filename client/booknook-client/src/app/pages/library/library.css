@@ -34,6 +34,9 @@
   font-weight: 600;
   cursor: pointer;
   transition: background-color 150ms ease;
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
 }
 
 .add-book-button:hover {
@@ -168,6 +171,8 @@
 }
 
 .book-card {
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -198,6 +203,9 @@
 }
 
 .book-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   padding: 1rem;
 }
 
@@ -211,4 +219,37 @@
   margin: 0;
   color: var(--color-text-secondary);
   font-size: 0.85rem;
+}
+
+.remove-book-button {
+    width: 100%;
+    margin-top: auto;
+    padding: 0.6rem 1rem;
+    color: var(--color-danger);
+    background-color: transparent;
+    border: 1px solid var(--color-danger);
+    border-radius: var(--border-radius-md);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.remove-book-button:hover:not(:disabled) {
+    background-color: var(--color-surface-raised);
+}
+
+.remove-book-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.remove-book-error {
+    color: var(--color-danger);
+    margin: 0 0 1rem;
+}
+
+.book-actions {
+    margin-top: auto;
+    padding-top: 1rem;
 }
